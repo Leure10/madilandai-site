@@ -73,9 +73,8 @@ const css2=`
 .madi.dodge{translate:0 -168px}
 .madi .bub{display:none!important}
 @media (max-width:900px){.madi .say{display:none}
-  .madi.docked{position:absolute!important;z-index:5;right:10px;bottom:8px;top:auto;left:auto;translate:none}
-  .madi.docked.inhero{top:calc(78px + 100vw / 1.79 - 72px);bottom:auto;right:10px}
-  .madi.docked.left{right:auto;left:10px}
+  .madi.docked{position:absolute!important;z-index:5;right:12px;top:4px;bottom:auto;left:auto;translate:none}
+  .copy:has(>.madi.docked) .kicker{max-width:calc(100% - 58px);border-radius:18px;line-height:1.3}
   .madi.docked .m3{width:56px;height:64px}
   .madi.docked .m3 .gr{width:38px;margin-left:-19px;height:8px}}
 @media (prefers-reduced-motion:reduce){.madi,.madi .say{transition:none}.madi .say{animation:none;opacity:1;transform:none}.madi .say .spk,.madi .say small::after{animation:none}}`;
@@ -86,12 +85,12 @@ say.innerHTML=(isHome?'<i><b>Not sure where to start?</b><small>Ask me, I\'ll fi
   +'<span class="spk"></span><span class="spk"></span><span class="spk"></span>';
 a.appendChild(say);
 
-/* phones: Madi docks inside the picture at the top of the page and scrolls away with it,
-   instead of floating over covers and titles */
+/* phones: Madi stands just under the picture, on the right of the breadcrumb row, and scrolls
+   away with it, instead of floating over covers and titles (28 Nov: moved out of the picture) */
 const mq=matchMedia('(max-width:900px)');
 function dock(){
-  const box=document.querySelector('.stage')||document.getElementById('hero');
-  if(mq.matches && box){ a.classList.add('docked'); a.classList.toggle('inhero',!document.querySelector('.stage')); a.classList.toggle('left',!!(window.SCENE&&window.SCENE.madiLeft)); box.appendChild(a); }
+  const box=document.querySelector('.hero .copy');
+  if(mq.matches && box){ a.classList.add('docked'); box.appendChild(a); }
   else { a.classList.remove('docked','inhero','left'); document.body.appendChild(a); }
 }
 dock(); mq.addEventListener('change',dock);
