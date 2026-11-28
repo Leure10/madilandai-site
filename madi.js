@@ -73,7 +73,8 @@ const css2=`
 .madi.dodge{translate:0 -168px}
 .madi .bub{display:none!important}
 @media (max-width:900px){.madi .say{display:none}
-  .madi.docked{position:absolute!important;z-index:5;right:12px;top:4px;bottom:auto;left:auto;translate:none}
+  .madi.docked{position:absolute!important;z-index:5;right:12px;top:14px;bottom:auto;left:auto;translate:none}
+  #hero .copy>.madi.docked{top:21px}
   .copy:has(>.madi.docked) .kicker{max-width:calc(100% - 58px);border-radius:18px;line-height:1.3}
   .madi.docked .m3{width:56px;height:64px}
   .madi.docked .m3 .gr{width:38px;margin-left:-19px;height:8px}}
