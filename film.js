@@ -212,7 +212,7 @@ async function leave(k,href,back){
   if(old) old.el.remove(); else{ root.classList.add('under'); busy=false; }
 }
 /* get the camera ready once the page is idle and the visitor reaches for a room */
-function prep(){ if(off) return; const go=()=>{ if(!busy) quiet(arm()); }; document.querySelectorAll('.ribbons,.shelf,.brand,.crumb').forEach(n=>['pointerenter','focusin','touchstart'].forEach(t=>n.addEventListener(t,go,{once:true,passive:true}))); }
+function prep(){ if(off) return; const go=()=>{ if(!busy) quiet(arm()); }; document.querySelectorAll('.ribbons,.shelf,.brand,.crumb,.v1-toc,.v1-run').forEach(n=>['pointerenter','focusin','touchstart'].forEach(t=>n.addEventListener(t,go,{once:true,passive:true}))); }
 const warmed={}; function warm(k){ if(warmed[k]) return; warmed[k]=1; const add=(h,as)=>{ const l=document.createElement('link'); l.rel='prefetch'; l.href=h; if(as) l.as=as; document.head.appendChild(l); }; add('depth/'+ROOMS[k]+'.webp','image'); add((k==='home'?'index':k)+'.html'); }
 const target=a=>{ if(!a||a.target==='_blank') return null; const u=new URL(a.href,location.href); if(u.origin!==location.origin||u.hash||u.search) return null;
   const k=(u.pathname.split('/').pop()||'index.html').replace('.html','').replace('index','home'); return ROOMS[k]&&k!==me?k:null; };

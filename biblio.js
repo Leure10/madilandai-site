@@ -44,7 +44,7 @@ const tale=()=>({ say:'Would you rather solve it, or simply read it?', a:[
  ['Solve it','A detective! I suspected as much.','r2',{books:['B0HJP23HK1','B0HJNRRRJX','B0HLXW4ZT4']}],
  ['Read it','Ten suspects, ten sauces. Do not read it hungry.','r1',{books:['B0HLXW4ZT4','B0HJNRRRJX','B0HJP23HK1']}]] });
 const write=w=>({ say:w==='you'?'Who should the words be about?':'Who will be writing in it?', a:[
- [w==='you'?'About me':'Just them','The most interesting chapter is always the next one.','r3',{books:['B0HJP14LPZ','B0HJNSN62S','B0HJNY3BCS']}],
+ [w==='you'?'About me':'Just them','The most interesting chapter is always the next one.','r3',{books:['B0HJNY3BCS','B0HJP14LPZ','B0HJNSN62S']}],
  [w==='you'?'Me and my mom':'A mother and her child','She will keep it forever, you know.','r4',{books:['B0HJP14LPZ','B0HJNSN62S','B0HJNY3BCS']}],
  [w==='you'?'Me and my dad':'A father and his child','He will pretend he has something in his eye.','r4',{books:['B0HJNSN62S','B0HJP14LPZ','B0HJNY3BCS']}]] });
 const parent=()=>({ say:'For mom, or for dad?', a:[
@@ -117,7 +117,7 @@ const css=`
 .lib .three .sl span{display:block;margin-top:4px;font-size:14px;color:#8A4B0C}
 .lib .three .sl img{display:none}
 .lib .row{display:flex;flex-wrap:wrap;gap:10px;width:100%}
-@container (min-width:960px){.lib .row{position:absolute;width:auto;right:30px;top:13px;z-index:2}}
+@container (min-width:960px){.lib .row{position:absolute;width:auto;right:30px;top:13px;z-index:2}.lib .say.lng{max-width:calc(100% - var(--rw,600px) - 22px)}}
 .lib .x{position:absolute;z-index:5;right:14px;top:14px;width:52px;height:52px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:#F8EFDD;color:#2A1B0D;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 2px rgba(42,23,11,.55);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s}
 .lib .x:hover{background:#F2A33A;transform:rotate(90deg)}
 .lib .x svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
@@ -126,12 +126,14 @@ const css=`
 .lib .made{position:absolute;z-index:4;right:16px;bottom:8px;font:400 12px/1 'Familjen Grotesk',system-ui,sans-serif;color:rgba(243,221,184,.72);pointer-events:none}
 .lib .back:hover{background:#2f1a0c}.lib .back[hidden]{display:none}
 @media (max-width:700px){.lib .desk{padding:16px 16px calc(18px + env(safe-area-inset-bottom));gap:13px}.lib .win{border-radius:0}.lib .sl{font-size:16px}.lib .x{width:48px;height:48px;right:10px;top:10px}.lib .back{left:10px;top:10px}
- .lib .three{grid-template-columns:1fr}.lib .say{font-size:22px}.lib .ans{flex:1;align-content:flex-start}
+ .lib .three{grid-template-columns:1fr}.lib .say{font-size:22px}.lib .say.lng{font-size:20px}.lib .desk:has(.say.lng) .three .sl{padding-top:5px;padding-bottom:5px}.lib .ans{flex:1;align-content:flex-start}
  .lib .ans:not(:has(.three)){flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;padding-bottom:14px}.lib .ans>.sl{flex:1 0 46px;max-height:124px;font-size:18px;padding-left:40px;background:radial-gradient(circle at 20px 50%,#2a170b 0 4.5px,transparent 5.1px),linear-gradient(180deg,#F8EFDD,#E9DABD)}.lib .ans>.sl.quiet{background:none;padding-left:18px;flex:0 0 46px}
  .lib .three .sl{flex-direction:row;align-items:center;justify-content:flex-start;gap:15px;padding:9px 16px 9px 30px}.lib .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.lib .row .sl{justify-content:center;text-align:center;padding:8px;font-size:15px}.lib .row .sl:nth-child(2){grid-column:1/-1;order:3}.lib .three .sl img{display:block;flex:none;height:min(62px,8vh);width:auto;border-radius:2px;box-shadow:0 2px 7px rgba(42,23,11,.45)}}
-@media (max-width:700px) and (max-height:700px){.lib .desk{gap:9px;padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.lib .say{font-size:20px}.lib .ans:not(:has(.three)){gap:6px;padding-bottom:4px}.lib .ans>.sl{flex-basis:44px;min-height:44px;padding-top:6px;padding-bottom:6px}.lib .ans>.sl.quiet{flex-basis:44px}.lib .three{gap:7px}.lib .three .sl{padding-top:5px;padding-bottom:5px}.lib .three .sl img{height:44px}.lib .row{gap:7px}.lib .row .sl{min-height:44px;padding:5px}}
+@media (max-width:700px) and (max-height:700px){.lib .desk{gap:9px;padding-top:12px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.lib .say{font-size:20px}.lib .ans:not(:has(.three)){gap:6px;padding-bottom:4px}.lib .ans>.sl{flex-basis:44px;min-height:44px;padding-top:6px;padding-bottom:6px}.lib .ans>.sl.quiet{flex-basis:44px}.lib .three{gap:5px}.lib .three .sl{padding-top:5px;padding-bottom:5px;font-size:15px}.lib .three .sl img{height:44px}.lib .row{gap:7px}.lib .row .sl{min-height:44px;padding:5px}.lib .desk:has(.three){padding-top:8px}.lib .ans:has(.three){gap:6px}.lib .say.lng{font-size:18px}}
 @media (max-height:760px) and (min-width:701px){.lib .desk{padding:14px 26px 14px;gap:10px}}
-@media (max-height:560px) and (min-width:701px){.lib .win{flex-direction:row}.lib .desk{padding:16px 16px 28px;gap:9px}.lib .say{font-size:20px;padding-right:56px}.lib .ans{flex:1;align-content:flex-start}.lib .sl{min-height:44px;padding-top:7px;padding-bottom:7px}
+@media (max-height:760px) and (min-height:561px) and (min-width:701px){.lib .desk:has(.three){gap:7px}.lib .three .sl{padding-top:7px;padding-bottom:7px}.lib .say.lng{max-width:none;font-size:clamp(16px,calc((100cqw - 60px)/24.6),28px)}
+ @container (min-width:960px){.lib .say.lng{font-size:clamp(16px,calc((100cqw - 84px - var(--rw,600px))/24.6),28px)}}}
+@media (max-height:560px) and (min-width:701px){.lib .win{flex-direction:row}.lib .desk{padding:16px 16px 28px;gap:9px}.lib .say{font-size:20px;padding-right:56px;min-height:46px}.lib .ans{flex:1;align-content:flex-start}.lib .sl{min-height:44px;padding-top:7px;padding-bottom:7px}
  .lib .three{grid-template-columns:1fr;gap:8px}.lib .three .sl{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:6px 12px 6px 28px;font-size:15px}.lib .three .sl img{display:block;flex:none;height:58px;width:auto;border-radius:2px;box-shadow:0 2px 6px rgba(42,23,11,.45)}}
 html.lib-on,html.lib-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.lib *,.lib-dim{animation:none!important;transition:none!important}.lib .say span{opacity:1}}`;
@@ -282,7 +284,7 @@ function dust(ms,mid){ const c=document.createElement('canvas'), r=film.getBound
     for(const q of P){ const u=(t-q.d)/(1-q.d); if(u<0||u>1) continue; g.globalAlpha=Math.sin(Math.PI*u)*.95; g.fillStyle=q.t?'#BFF6EF':'#FFE2A8'; g.beginPath(); g.arc(X(q.x+Math.cos(q.a+u*3)*q.v*u),Y(q.y+Math.sin(q.a)*q.v*.5*u-95*u*u),q.r*s*1.3,0,7); g.fill(); } g.globalAlpha=1; g.globalCompositeOperation='source-over'; requestAnimationFrame(f); }; requestAnimationFrame(f); }
 
 /* ---------- talk ---------- */
-function speak(t,who){ say.textContent=''; if(who){ const s=document.createElement('small'); s.textContent=who; say.appendChild(s); }
+function speak(t,who){ say.textContent=''; say.classList.remove('lng'); if(who){ const s=document.createElement('small'); s.textContent=who; say.appendChild(s); }
   t.split(' ').forEach((w,i)=>{ const s=document.createElement('span'); s.textContent=w+' '; s.style.animationDelay=(i*.055)+'s'; say.appendChild(s); }); }
 const slip=(t,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='sl'; b.textContent=t; b.style.setProperty('--r',[-.7,.5,-.3,.8,-.5,.35][i%6]+'deg'); b.style.setProperty('--d',(.12+i*.045)+'s'); return b; };
 function ask(step,push){ const r=++run; busy=false; if(push!==false) hist.push(step); back.hidden=hist.length<2; hideBooks(); film.style.backgroundImage=`url(${PIC('rest')})`;
@@ -308,7 +310,7 @@ function goBack(){ if(!busy&&hist.length<2) return; run++; if(!busy) hist.pop();
 /* ---------- the three books ---------- */
 let odd=0,list=[],at=0,covered=null,dr=0,trips=0,swaps=0;
 function dressFor(books){ if(list.src===books&&dr) return; list=books.slice(0); list.src=books; at=0; odd=0; covered=null; glInit(); const L=list; dr=G?cover3(three()).then(()=>{ mixv=face; covered=L; }):0; }
-function skipSlip(f){ let sk=ans.querySelector('.skip'); if(!sk){ ans.className='ans'; ans.textContent=''; sk=slip('Show me now',0); sk.classList.add('quiet','skip'); sk.style.setProperty('--r','0deg'); sk.style.setProperty('--d','0s'); ans.appendChild(sk); } sk.onclick=f; return sk; }
+function skipSlip(f){ let sk=ans.querySelector('.skipf'); if(!sk){ ans.className='ans'; ans.textContent=''; sk=slip('Show me now',0); sk.classList.add('quiet','skipf'); sk.style.setProperty('--r','0deg'); sk.style.setProperty('--d','0s'); ans.appendChild(sk); } sk.onclick=f; return sk; }
 function fetchBooks(books,now_){ if(list.src!==books||at) dr=0; dressFor(books); list.src=null; const d0=dr; dr=0; const r=++run; back.hidden=true; if(!now_) speak('One moment. I know exactly where they are.');
   const done=()=>{ if(r!==run||!open) return; showBooks(); };
   const go=async()=>{ if(r!==run) return; sk.disabled=true; if(G&&ready.f1s&&covered===list){ mixv=face; if(!await stillG()) still(); } else still(); if(r===run) done(); };
@@ -334,7 +336,7 @@ function showBooks(){ const r=++run; busy=false; const t=three(); back.hidden=fa
   const row=document.createElement('div'); row.className='row';
   const mk=(t,f)=>{ const b=slip(t,0); b.classList.add('quiet'); b.style.setProperty('--r','0deg'); b.style.setProperty('--d','.7s'); b.onclick=()=>r===run&&f(); row.appendChild(b); };
   mk('Show me three others',others); mk('Not quite right, start again',again); const nf=document.querySelector('form.news'); if(nf) mk('Write to me when there is a new book',()=>{ close(); setTimeout(()=>{ nf.scrollIntoView({block:'center'}); nf.querySelector('[type=email]').focus({preventScroll:true}); },700); }); mk('Thank you, Mr. Madi',bye); later(['bye']);
-  ans.append(g,row); ans.scrollTop=0; focusFirst(); }
+  ans.append(g,row); if(odd&&at>=odd){ say.style.setProperty('--rw',row.offsetWidth+'px'); say.classList.add('lng'); } ans.scrollTop=0; focusFirst(); }
 function heat(i,v){ if(!G||!lit) return; hot[i]=v; if(heat.f) return; const c=heat.c||(heat.c=[0,0,0]), T=hot; const st=()=>{ let go=false; T.forEach((x,j)=>{ c[j]+=(x-c[j])*.2; if(Math.abs(x-c[j])>.01) go=true; else c[j]=x; }); const k=hot; hot=c; draw(); hot=k; heat.f=go?requestAnimationFrame(st):0; }; heat.f=requestAnimationFrame(st); }
 function hideBooks(){ hot[0]=hot[1]=hot[2]=0; if(heat.c) heat.c.fill(0); bks.forEach(b=>{ b.style.transitionDelay='0s'; b.classList.remove('on','hl'); }); back.onclick=goBack; }
 function others(){ const r=++run, quick=swaps++>0; if(list.length<=at+3) more(); at+=3; if(at>=list.length) at=0; hideBooks(); back.hidden=true; speak('No? Let me look again.'); ans.classList.add('gone');

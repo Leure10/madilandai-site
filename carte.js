@@ -148,6 +148,7 @@ function mat(){ const f=5.2, c=Math.cos(cam.tilt), s=Math.sin(cam.tilt), cy=Math
   return [cx,cyy,cz,w]; }
 /* page point under the pointer (book plane z=zp) */
 function hit(e){ const r=cv.getBoundingClientRect(), nx=(e.clientX-r.left)/r.width*2-1, ny=1-(e.clientY-r.top)/r.height*2, z=.004;
+  if(!M) return [9,9]; /* 29 nov (audit): inainte de primul cadru nu exista inca matricea: mouse-ul e socotit in afara cartii */
   const [a,b,,w]=M; const A=a[0]-nx*w[0],B=a[1]-nx*w[1],C=-(a[2]*z+a[3])+nx*(w[2]*z+w[3]), E=b[0]-ny*w[0],F=b[1]-ny*w[1],G=-(b[2]*z+b[3])+ny*(w[2]*z+w[3]); const d=A*F-B*E; return [(C*F-B*G)/d,(A*G-C*E)/d]; }
 const rightPage=()=>cur<n?LEAVES[cur][0]:D.base, leftPage=()=>cur>0?LEAVES[cur-1][1]:null;
 const THK=.052, EPS=.0009;
@@ -323,9 +324,9 @@ function up(e){ if(mark&&e.pointerId===mark.id){ endMark(e); return; } if(!drag|
   if(d.pan){ d.fwd?next():prev(); return; } if(d.off) return; tap(e); }
 addEventListener('pointerup',up); addEventListener('pointercancel',up);
 function spot(e){ const [x,y]=hit(e); if(cur===0) return Math.abs(y)<=HR/2&&x>=0&&x<=1?{k:'cover'}:null; if(Math.abs(y)>HR/2||Math.abs(x)>1) return null; const work=workAt(x,y); if(work) return work; const side=x<0?'left':'right', pg=x<0?leftPage():rightPage(); if(!pg||!D.plates[pg]) return {k:side};
-  const o=plates[pg], u=x<0?1+x:x, w=.5-y, zx=Math.floor((u-BX)/BS*N), zy=Math.floor((w-BY)/BS*N); if(!o||!o.map||zx<0||zy<0||zx>=N||zy>=N) return {k:x<0?'left':'margin'}; const a=areaAt(o,zx,zy); return a?{k:'area',o,a}:{k:x<0?'left':'margin'}; }
-function tap(e){ const s=spot(e); if(!s) return; if(s.k==='cover'){ go(D.start||2,phone()?D.sv||-1:1); return; } if(s.k==='area'){ if(s.o.wt>0){ s.o.wt=0; ui(); wake(); return; } stage.classList.add('did'); flood(s.o,s.a[0],s.a[1],s.a[2],crayon.c==='#ffffff'?null:crayon.c); return; } if(s.k==='field'){ useField(s); return; } if(zoom){ zoom=null; blurField(); frameTo(); ui(); wake(); return; } if(s.k==='grid') return; if(s.k==='left') prev(); else if(s.k==='right'||s.k==='margin') next(); }
-let hc=''; function hover(e){ const s=spot(e); const c=!s?'':s.k==='field'?'pen':s.k==='grid'?'mark':s.k==='area'?'crayon':s.k==='cover'?'pointer':'turn'; if(c!==hc){ hc=c; cv.style.cursor=c==='crayon'?cursor():c==='pen'?penCursor():c==='mark'?'crosshair':c===''?'':'pointer'; } }
+  const o=plates[pg], u=x<0?1+x:x, w=.5-y, zx=Math.floor((u-BX)/BS*N), zy=Math.floor((w-BY)/BS*N); if(!o||!o.map||zx<0||zy<0||zx>=N||zy>=N) return {k:x<0?'left':'margin'}; const a=areaAt(o,zx,zy); return a?{k:'area',o,a}:{k:'blank'}; } /* 29 nov (T3, aprobat de L.): in patratul desenului, dar pe albul dintre obiecte = nimic (nu mai intoarce pagina) */
+function tap(e){ const s=spot(e); if(!s||s.k==='blank') return; if(s.k==='cover'){ go(D.start||2,phone()?D.sv||-1:1); return; } if(s.k==='area'){ if(s.o.wt>0){ s.o.wt=0; ui(); wake(); return; } stage.classList.add('did'); flood(s.o,s.a[0],s.a[1],s.a[2],crayon.c==='#ffffff'?null:crayon.c); return; } if(s.k==='field'){ useField(s); return; } if(zoom){ zoom=null; blurField(); frameTo(); ui(); wake(); return; } if(s.k==='grid') return; if(s.k==='left') prev(); else if(s.k==='right'||s.k==='margin') next(); }
+let hc=''; function hover(e){ const s=spot(e); const c=!s||s.k==='blank'?'':s.k==='field'?'pen':s.k==='grid'?'mark':s.k==='area'?'crayon':s.k==='cover'?'pointer':'turn'; if(c!==hc){ hc=c; cv.style.cursor=c==='crayon'?cursor():c==='pen'?penCursor():c==='mark'?'crosshair':c===''?'':'pointer'; } }
 function cursor(){ const c=crayon.c, ink='#1B2328';
   /* drawn upright with the point at 0,0, then leaned to the right: the point is exactly where the color lands */
   const body=c==='#ffffff'

@@ -1,6 +1,6 @@
 /* Madiland: "back to top" = a bookmark ribbon rising from the bottom-left edge of the page.
    Same ribbon as the top menu (stitching, sheen), mirrored: its pointed tip is the arrow up.
-   It slides up once the reader leaves the hero; on hover it is "pulled" a little higher. */
+   It slides up when the reader scrolls back up (never over the footer on wide screens); on hover it is "pulled" a little higher. */
 (function(){
 const css=`
 .up{position:fixed;z-index:40;left:max(28px,env(safe-area-inset-left));bottom:0;width:58px;height:70px;padding:24px 0 0;border:0;margin:0;cursor:pointer;
@@ -28,8 +28,17 @@ let tick=false;
 const phone=matchMedia('(max-width:700px)'); let lastY=scrollY, dir=0;
 function upd(){ tick=false; const y=scrollY, d=y-lastY; if(Math.abs(d)>4){ dir=Math.sign(d); lastY=y; }
   const past=y>innerHeight*.6, end=y+innerHeight>=document.documentElement.scrollHeight-40;
-  b.classList.toggle('on', past && (!phone.matches || dir<0 || end)); }
-addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  /* 29 nov: pe ecran mare apare doar cat cititorul urca si niciodata peste subsol; pe telefon ramane cum era */
+  const ft=phone.matches?null:document.querySelector('footer.foot'), jos=end||(!!ft&&ft.getBoundingClientRect().top<innerHeight);
+  /* 29 nov (audit): pe telefon nu sta peste legaturile din subsol (cat o legatura e sub el, ramane ascuns; la capatul paginii are loc sub ele) */
+  const f2=phone.matches?document.querySelector('footer.foot'):null, peste=!!f2&&f2.getBoundingClientRect().top<innerHeight&&[].some.call(f2.querySelectorAll('a'),a=>{ const r=a.getBoundingClientRect(); return r.bottom>innerHeight-54&&r.top<innerHeight&&r.left<66; });
+  b.classList.toggle('on', past && (phone.matches ? ((dir<0 || end) && !peste) : (dir<0 && !jos))); }
+/* 29 nov (L.): pe ecran mare, dupa ce derularea se opreste, butonul se retrage singur, ca dl Madi pe telefon:
+   nu ramane peste textul cartilor. Cat mouse-ul sau tastatura e pe el, ramane. */
+let tRet=0; const retrage=()=>{ clearTimeout(tRet); if(phone.matches) return;
+  tRet=setTimeout(()=>{ if(b.matches(':hover')||document.activeElement===b) return; b.classList.remove('on'); },2200); };
+b.addEventListener('pointerleave',retrage);
+addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } retrage(); },{passive:true});
 addEventListener('resize',upd);
 b.addEventListener('click',()=>{ scrollTo({top:0,behavior:reduce?'auto':'smooth'}); b.blur(); });
 upd();
