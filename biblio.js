@@ -294,7 +294,7 @@ function ask(step,push){ const r=++run; busy=false; if(push!==false) hist.push(s
   step.a.forEach((a,i)=>{ const b=slip(a[0],i); b.onclick=()=>pick(a,b,r); ans.appendChild(b); }); ans.scrollTop=0; focusFirst(); }
 function focusFirst(){ const b=ans.querySelector('.sl'); if(b&&kb) b.focus({preventScroll:true}); }
 let kb=false; addEventListener('keydown',()=>kb=true,true); addEventListener('pointerdown',()=>kb=false,true);
-function pick(a,b,r){ if(busy||r!==run) return; busy=true; b.classList.add('picked'); ans.classList.add('gone'); if(kb) x.focus({preventScroll:true});
+function pick(a,b,r){ if(busy||r!==run) return; busy=true; if(!said){ said=1; cnt('mr-madi-answered'); } b.classList.add('picked'); ans.classList.add('gone'); if(kb) x.focus({preventScroll:true});
   const next=typeof a[3]==='function'?a[3]():a[3], go=++run; speak(a[1]);
   if(next.books&&!reduce){ glInit(); grab(G?'f1s':'f1').catch(()=>{}); prime(); }
   const cont=()=>{ if(go!==run||!open) return; next.books?fetchBooks(next.books):ask(next); };
@@ -327,7 +327,7 @@ function three(){ const o=[]; for(let i=0;i<3&&i<list.length;i++) o.push(list[(a
 function more(){ /* other ideas: the rest of this answer first, then neighbours from the same kind of shelf */
   const kind=BOOKS[list[0]][2]; Object.keys(BOOKS).filter(a=>BOOKS[a][2]===kind&&!list.includes(a)).forEach(a=>list.push(a));
   if(list.length<4) odd=list.length, ['B0HLXW4ZT4','B0HJP23HK1',"B0HJNY3BCS",'B0HMP7CCSG','B0HCDY6VGQ','B0HPBTQT7K'].forEach(a=>list.length<6&&!list.includes(a)&&list.push(a)); }
-function showBooks(){ const r=++run; busy=false; const t=three(); back.hidden=false; back.onclick=backToLast;
+function showBooks(){ cnt('mr-madi-books'); const r=++run; busy=false; const t=three(); back.hidden=false; back.onclick=backToLast;
   t.forEach((a,i)=>{ const b=bks[i], src='img/c/'+a+'.webp', asp=BOOKS[a][1]; b.style.backgroundImage=`url(${src})`; b.classList.toggle('fill',asp<.72); b.querySelector('img').src=src; b.classList.toggle('gl',!!(G&&lit)); b.classList.add('on'); b.onmouseenter=()=>heat(i,1); b.onmouseleave=()=>heat(i,0); b.onclick=()=>PAGE[a]?g.children[i].click():window.open(AZ(a),'_blank','noopener'); b.style.transitionDelay=(i*.22)+'s'; });
   speak(odd&&at>=odd?'I have no more of that kind. Perhaps something quite different?':at?'Perhaps one of these, then?':'Here we are. I think one of these is yours.'); ans.className='ans'; ans.textContent='';
   const g=document.createElement('div'); g.className='three';
@@ -397,6 +397,8 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&anim&&!open) quit=true; },t
 const BACK=(()=>{ try{ if(top!==self||(performance.getEntriesByType('navigation')[0]||{}).type!=='back_forward') return null; const s=history.state; if(!s||!s.lib) return null; const l=s.lib; const c={...s}; delete c.lib; history.replaceState(c,''); return l; }catch(e){ return null; } })();
 addEventListener('pageshow',e=>{ if(e.persisted) try{ const s=history.state; if(s&&s.lib){ const c={...s}; delete c.lib; history.replaceState(c,''); } }catch(_){ } });
 function leaveMark(){ try{ const h=top.history; h.replaceState({...(h.state||{}),lib:{b:list.slice(0),at,odd}},''); }catch(e){} }
+/* 2 dec 2026: anonymous totals only (see Privacy, Counting visits) */
+let said=0; const cnt=n=>{ try{ window.madiCount&&window.madiCount(n); }catch(e){} };
 async function call(el,kept){ if(open||anim) return; anim=true; quit=false; from=el||null; if(!dlg) build(); document.documentElement.classList.add('lib-on'); dim.classList.add('on');
   hist=[]; run++; ans.textContent=''; say.textContent=''; back.hidden=true; hideBooks(); now=''; lit=0; cvs.style.transitionDuration='0s'; cvs.style.opacity=0; vids.forEach(v=>{ v.classList.remove('on'); v.pause(); }); film.style.backgroundImage=`url(${PIC('rest')})`;
   /* how fast did the pictures of this page come? */
@@ -406,7 +408,7 @@ async function call(el,kept){ if(open||anim) return; anim=true; quit=false; from
   if(!reduce){ const done=await genie(true); open=true; place(); dlg.showModal(); requestAnimationFrame(()=>requestAnimationFrame(done)); } else { open=true; place(); dlg.showModal(); }
   x.focus({preventScroll:true}); if(!kb) x.blur(); anim=false; if(quit){ close(); return; }
   if(kept){ const r=++run; list=kept.b; list.src=null; at=kept.at; odd=kept.odd||0; covered=null; trips++; glInit(); if(!reduce&&G){ await cover3(three()); mixv=face; } if(r!==run||!open) return; if(!reduce&&G){ grab('f1s').catch(()=>{}); if(!await soon('f1s',4000)||!await stillG()) still(); } else still(); if(r===run&&open) showBooks(); if(!reduce) later([peek('n'),'n1','f4s','f5s']); return; }
-  const r=run; speak('Come in, come in. I am Mr. Madi.');
+  const r=run; cnt('mr-madi-opened'); said=0; speak('Come in, come in. I am Mr. Madi.');
   if(!reduce){ play('s1',idle); glInit(); const q=k=>peek(k); later(G?[q('n'),q('r3'),q('r1'),q('r4'),q('r2'),'n1','n2','n1r','n3','n2r','n3r','n4','n4r','f1s','f4s','f5s']:[q('n'),q('r3'),q('r1'),q('r4'),q('r2'),'n1','n2','n3','f1','f4','f5']); }
   setTimeout(()=>{ if(r===run&&open) ask(START()); },reduce?900:2600); }
 async function close(){ if(!open||anim) return; anim=true; run++; freeze();
