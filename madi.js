@@ -32,7 +32,7 @@ if(!a){
 @media (prefers-reduced-motion:reduce){.madi *,.madi{animation:none!important;transition:none!important}}`;
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   a=document.createElement('a');
-  a.className='madi'; a.href='index.html#finder'; a.setAttribute('aria-label','Ask Mr. Madi to find a book');
+  a.className='madi'; a.href='./#finder'; a.setAttribute('aria-label','Ask Mr. Madi to find a book');
   a.innerHTML='<div class="m3"><span class="gr"></span><div class="fig"><div class="tilt"><img class="m" src="madi/madi.webp" alt="" width="360" height="412"><img class="bl" src="madi/madi_blink.webp" alt=""><span class="sheen"></span></div></div></div>';
   document.body.appendChild(a);
   const m3=a.querySelector('.m3'), tilt=a.querySelector('.tilt');
