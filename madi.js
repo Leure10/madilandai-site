@@ -14,7 +14,7 @@ if(!a){
 .m3{position:relative;width:120px;height:138px;perspective:700px}
 .m3 .fig{position:absolute;inset:0;transform-style:preserve-3d;animation:mdBob 3.4s ease-in-out infinite}
 @keyframes mdBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.m3 .tilt{position:absolute;inset:0;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 18px 22px rgba(10,16,18,.38)) drop-shadow(0 0 18px rgba(127,227,218,.18))}
+.m3 .tilt{position:absolute;inset:0;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 2px 3px rgba(10,16,18,.30))}
 .m3 img{position:absolute;display:block;pointer-events:none;user-select:none}
 .m3 .m{left:0;top:0;width:100%;height:auto}
 .m3 .bl{left:12.78%;top:11.89%;width:56.1%;opacity:0}

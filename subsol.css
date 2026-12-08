@@ -20,3 +20,9 @@
 .foot nav a:hover{color:#fff}
 @media (max-width:900px){.foot nav a{padding:11px 0}.foot{padding-bottom:140px!important}}
 .skip{position:absolute;left:-9999px;z-index:60;background:#fff;color:#10273A;padding:12px 18px;border-radius:0 0 12px 0}.skip:focus{left:0;top:0}
+/* 8 dec 2026, L.: cele 3 randuri ale subsolului (text, categorii, pagini legale) erau stanga-dreapta-stanga si decalate pe verticala.
+   Acum: toate trei aliniate la stanga, unul sub altul, cu aceeasi distanta intre ele; linkurile stau pe aceeasi linie cu textul. */
+footer.foot{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+footer.foot>span{padding:6px 0}
+footer.foot .legal{flex-basis:auto;padding-top:10px;margin-top:6px;border-top:1px solid rgba(236,241,240,.12);align-self:stretch}
+@media (max-width:900px){footer.foot>span{padding:11px 0}}
