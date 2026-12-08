@@ -1,0 +1,105 @@
+/* 8 dec 2026: the blog. Builds on pagini.css (the letter on the librarian's desk); same tokens as cat.css */
+.blog .top{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:end;padding-bottom:72px}
+.blog .lead{min-width:0}
+.blog.post .top,.blog.hub .top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.blog.post h1{font-size:clamp(38px,4.4vw,64px);max-width:18ch}
+.blog .meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0!important;font-size:14px!important;color:rgba(238,242,241,.8)!important}
+.blog .meta span{padding:6px 12px;border-radius:999px;background:rgba(8,16,20,.45);box-shadow:inset 0 0 0 1px rgba(127,227,218,.18)}
+.blog .meta span:first-child{color:var(--glow)}
+.blog .phero{margin:0;position:relative;transform:rotate(1.2deg);transition:transform .8s var(--ease-out)}
+.blog .phero:hover{transform:rotate(0)}
+.blog .phero img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 40px 80px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.blog .phero::after{content:"";position:absolute;inset:auto 8% -18px;height:36px;background:radial-gradient(closest-side,rgba(35,166,158,.35),transparent);filter:blur(8px);z-index:-1}
+
+/* article: contents on the left, text on the right */
+.post .txt.post{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:0 64px;align-items:start}
+.toc{position:sticky;top:28px;font-size:15px;line-height:1.4}
+.toc summary{font:300 22px/1.2 'Newsreader',Georgia,serif;letter-spacing:-.01em;cursor:default;list-style:none;margin-bottom:14px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid rgba(30,39,43,.14)}
+.toc li+li{margin-top:10px!important}
+.doc .txt .toc a{color:var(--ink-2);text-decoration:none}
+.doc .txt .toc a:hover{color:var(--teal-d);text-decoration:underline}
+.prose{min-width:0;max-width:44rem}
+.doc .prose>p,.doc .prose li{font-size:18px;line-height:1.72;color:#33414A}
+.doc .prose>p+p,.prose>*+p{margin-top:18px}
+.doc .prose>p:first-child{font-size:20px;line-height:1.6;color:#26323A}
+.doc .prose h2{font:300 clamp(28px,2.6vw,34px)/1.15 'Newsreader',Georgia,serif;letter-spacing:-.015em;margin:56px 0 18px;scroll-margin-top:24px;text-wrap:balance}
+.doc .prose h2:first-child{margin-top:0}
+.doc .prose h3{font:600 19px/1.35 'Familjen Grotesk',system-ui,sans-serif;margin:34px 0 10px;scroll-margin-top:24px;color:var(--ink)}
+.prose ul,.prose ol{margin:16px 0 0;padding-left:22px}
+.prose li+li{margin-top:10px}
+.prose li::marker{color:var(--teal-d)}
+.prose strong{font-weight:600;color:var(--ink)}
+.prose blockquote{margin:28px 0;padding:6px 0 6px 22px;border-left:3px solid var(--teal)}
+.doc .prose blockquote p{font:300 italic 22px/1.45 'Newsreader',Georgia,serif;color:#26323A}
+.prose blockquote.note{border:0;border-radius:14px;padding:20px 24px;background:#FFF6E6;box-shadow:inset 0 0 0 1px rgba(217,135,28,.25)}
+.doc .prose blockquote.note p{font:400 16px/1.6 'Familjen Grotesk',system-ui,sans-serif;color:#4a3410}
+.prose .tbl{margin:24px 0}
+.doc .prose table{min-width:0;font-size:15px}
+.doc .prose th{font-weight:600;color:var(--ink)}
+.prose>.tbl+p,.prose>ul+p,.prose>ol+p,.prose>blockquote+p,.prose>aside+p,.prose>h3+p{margin-top:12px}
+
+/* a book from the shelf, inside the text */
+.shelfcard{display:grid;grid-template-columns:118px minmax(0,1fr);gap:24px;align-items:center;margin:34px 0;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,#FFFFFF,#EEF3F1);box-shadow:0 18px 40px -26px rgba(20,27,30,.45),inset 0 0 0 1px rgba(30,39,43,.08)}
+.shelfcard img{width:118px;height:auto;display:block;border-radius:2px;box-shadow:0 14px 22px -10px rgba(20,27,30,.5);transform:rotate(-2deg);transition:transform .5s var(--ease-out)}
+.shelfcard:hover img{transform:rotate(0) translateY(-3px)}
+.shelfcard .lab{display:block;font-size:13px;color:var(--teal-d);margin-bottom:4px}
+.shelfcard b{display:block;font:400 22px/1.2 'Newsreader',Georgia,serif;color:var(--ink)}
+.doc .shelfcard p{font-size:15.5px;line-height:1.55;margin:8px 0 14px;color:#4C585D}
+.doc .txt .shelfcard .btn{padding:11px 16px;font-size:15px;border-radius:12px}
+
+/* end of the article */
+.prose .pend,.prose .pmore{margin-top:72px;padding-top:40px;border-top:1px solid rgba(30,39,43,.12)}
+.doc .prose .pend h2,.doc .prose .pmore h2{margin-top:0}
+.prose .newl{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:40px 28px}
+.prose .newl img{height:220px}
+.doc .prose .newl p{font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 28px}
+.doc .txt .pcard{display:block;color:inherit;text-decoration:none}
+.pcard picture{display:block;overflow:hidden;border-radius:10px;box-shadow:0 18px 36px -22px rgba(20,27,30,.55)}
+.pcard img{display:block;width:100%;height:auto;transition:transform .7s var(--ease-out)}
+.pcard:hover img{transform:scale(1.035)}
+.pcard .lab{display:block;font-size:13px;color:var(--teal-d);margin-top:16px}
+.pcard b{display:block;font:400 22px/1.22 'Newsreader',Georgia,serif;margin-top:6px;color:var(--ink);text-wrap:balance}
+.doc .txt .pcard p{font-size:15px;line-height:1.55;margin-top:8px;color:#4C585D}
+.pcard:hover b{color:var(--teal-d)}
+.pin{margin:64px 0 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.pin img{width:200px;height:auto;display:block;border-radius:8px;box-shadow:0 18px 36px -20px rgba(20,27,30,.55)}
+.pin figcaption{font-size:15px;color:var(--ink-2);max-width:28ch}
+.doc .prose p.small{font-size:14px;line-height:1.6;color:#6A767B;margin-top:48px}
+
+/* the index of the blog */
+.hubtxt .cln{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px}
+.doc .txt .cln a{text-decoration:none;color:var(--ink);font-size:15px;padding:9px 16px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(30,39,43,.12);transition:background .25s,color .25s}
+.doc .txt .cln a:hover{background:var(--teal-d);color:#fff}
+.cl{display:block!important;scroll-margin-top:24px}
+.cl+.cl{margin-top:80px!important;padding-top:56px;border-top:1px solid rgba(30,39,43,.12)}
+.clh{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:0 56px;margin-bottom:36px}
+.doc .txt .clh h2{grid-column:1;font-size:32px}
+.doc .prose h2+p,.doc .prose h3+p{margin-top:0}
+.doc .txt .clh p{grid-column:2;margin:4px 0 0}
+.cl .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cl .pcard.big{grid-column:span 2}
+.cl .pcard.big b{font-size:30px}
+
+@media (max-width:1100px){.cl .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.blog.post .top,.blog.hub .top{grid-template-columns:minmax(0,1fr)}.blog .phero{max-width:640px}
+  .post .txt.post{display:block}.toc{position:static;margin-bottom:40px;padding:18px 20px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(30,39,43,.1)}
+  .toc summary{cursor:pointer;margin:0;font-size:20px;list-style:revert}.toc details[open] summary{margin-bottom:14px}}
+@media (max-width:820px){.clh{display:block}.doc .txt .clh p{margin-top:10px}
+  .doc .prose>p,.doc .prose li{font-size:17px}.doc .prose>p:first-child{font-size:18.5px}
+  .shelfcard{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px}.shelfcard img{width:84px}
+  .pin{grid-template-columns:120px minmax(0,1fr)}.pin img{width:120px}
+  .prose .newl{grid-template-columns:1fr 1fr;gap:32px 16px}.prose .newl img{height:auto;max-height:200px}}
+@media (max-width:600px){.cl .pgrid,.pgrid{grid-template-columns:minmax(0,1fr)}.cl .pcard.big{grid-column:auto}.cl .pcard.big b{font-size:24px}
+  .blog .phero{transform:none}.doc .txt .shelfcard .btn{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.blog .phero,.pcard img,.shelfcard img{transition:none}}
+@media print{.toc,.pin,.pmore{display:none!important}}
+/* sections inside the article are plain blocks (pagini.css makes .txt section a two-column grid) */
+.doc .txt .prose section{display:block;margin-top:72px}
+.doc .txt .prose section>*{grid-column:auto;grid-row:auto}
+.doc .txt .prose section>*+*{margin-top:0}
+.doc .txt .prose section>h2{margin-bottom:28px}
+.doc .txt .hubtxt section>*,.doc .txt.hubtxt section>*{grid-column:auto;grid-row:auto}
+.doc .txt.hubtxt section>*+*{margin-top:0}

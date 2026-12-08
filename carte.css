@@ -212,3 +212,6 @@ body.book .madi .say{display:none}
 /* 27 nov: carte care urmeaza sa apara pe Amazon (fara link de cumparare) */
 .soonp h3{margin:0;font:400 26px/1.2 'Newsreader',Georgia,serif;color:var(--ink,#1E272B)}
 .soonp p{font-size:16px;line-height:1.6;margin:12px 0 0;color:var(--ink-2)}
+
+/* 8 dec 2026 (SEO): ghidurile din blog care recomanda cartea */
+.about .guides a{color:#0F6259;text-decoration:underline;text-underline-offset:3px}.about .guides a:hover{text-decoration-thickness:2px}
