@@ -33,7 +33,7 @@ if(!a){
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   a=document.createElement('a');
   a.className='madi'; a.href='./#finder'; a.setAttribute('aria-label','Ask Mr. Madi to find a book');
-  a.innerHTML='<div class="m3"><span class="gr"></span><div class="fig"><div class="tilt"><img class="m" src="madi/madi.webp" alt="" width="360" height="412"><img class="bl" src="madi/madi_blink.webp" alt=""><span class="sheen"></span></div></div></div>';
+  a.innerHTML='<div class="m3"><span class="gr"></span><div class="fig"><div class="tilt"><img class="m" src="madi/madi.webp" alt="Mr. Madi, the character who recommends books" width="360" height="412"><img class="bl" src="madi/madi_blink.webp" alt=""><span class="sheen"></span></div></div></div>';
   document.body.appendChild(a);
   const m3=a.querySelector('.m3'), tilt=a.querySelector('.tilt');
   addEventListener('mousemove',e=>{ const r=m3.getBoundingClientRect(); const dx=(e.clientX-(r.left+r.width/2))/innerWidth, dy=(e.clientY-(r.top+r.height/2))/innerHeight;
