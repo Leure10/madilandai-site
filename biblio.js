@@ -19,6 +19,8 @@ const JOBS={ /* field: [ [answer, dated 2027, undated] ] */
  'Creative and homes':[['Photographer','B0HJFCDHHW','B0HTCPYRX9'],['Graphic designer','B0H8Q8SYRJ'],['Interior designer','B0HC3613SM'],['Architect','B0H95J3SJZ'],['Content creator','B0HJF975L5'],['Baker','B0H95MSND6'],['Wedding planner','B0HJWG6ZTZ'],['Event planner',null,'B0HVXSVBVX',['B0HVXSVBVX','B0HJWG6ZTZ','B0HTCPYRX9']]]   /* 13 dec: Event Planner Book (hardcover) */
 };
 const ANY='B0HCDY6VGQ';
+const NEXT={};   /* 26 dec 2026: agendele 2028+, puse de construieste.py din catalog */
+const nextOf=j=>NEXT[j[1]]||NEXT[j[2]];
 const uniq=a=>[...new Set(a.filter(Boolean))];
 function jobBooks(field,j,kind){ const first=kind==='un'?[j[2],j[1]]:[j[1],j[2]]; const mates=JOBS[field].filter(x=>x!==j&&!x[3]).map(x=>kind==='un'?(x[2]||x[1]):(x[1]||x[2])); return uniq([...first,...mates,ANY]); }
 
@@ -36,10 +38,11 @@ const want=w=>({ say:w==='you'?'What would make you smile?':'What would make the
  ['Trading the markets','My goodness! You will want a clear head.','r2',trade]] });
 const field=()=>({ say:'What sort of work is it?', a:[...Object.keys(JOBS).map((f,i)=>[f,['Wonderful hands at work, then.','The people who look after people. Thank you.','Numbers, names and deadlines. I understand.','Where would we be without them?','Ah, the ones who make things beautiful.'][i],['r1','r4','r3','r3','r2'][i],()=>job(f)]),
  ['Any job at all','One book for everything. Very sensible.','r3',{books:[ANY,'B0HKLR7WJP','B0HJF81WLN']}]] });
-const job=f=>({ say:'And which one, exactly?', a:JOBS[f].map((j,i)=>[j[0],['I have the very thing.','Oh, that one is a favourite of mine.','Say no more.'][i%3],['r2','r1','r3'][i%3],j[3]?{books:j[3]}:j[1]&&j[2]?()=>dated(f,j):{books:jobBooks(f,j)}]) });
+const job=f=>({ say:'And which one, exactly?', a:JOBS[f].map((j,i)=>[j[0],['I have the very thing.','Oh, that one is a favourite of mine.','Say no more.'][i%3],['r2','r1','r3'][i%3],nextOf(j)?()=>dated(f,j):j[3]?{books:j[3]}:j[1]&&j[2]?()=>dated(f,j):{books:jobBooks(f,j)}]) });
 const dated=(f,j)=>({ say:'Should it know the date, or wait for you?', a:[
- ['Dated, for 2027','A fresh year, every day in its place.','r1',{books:jobBooks(f,j)}],
- ['Undated, start any day','Begin whenever you like. Books are patient.','r3',{books:jobBooks(f,j,'un')}]] });
+ ...(j[1]?[['Dated, for 2027','A fresh year, every day in its place.','r1',{books:nextOf(j)&&j[3]||jobBooks(f,j)}]]:[]),
+ ...Object.entries(nextOf(j)||{}).map(([y,b])=>['Dated, for '+y,'Thinking ahead. I admire that.','r2',{books:uniq([...b,...jobBooks(f,j)])}]),
+ ...(j[2]?[['Undated, start any day','Begin whenever you like. Books are patient.','r3',{books:jobBooks(f,j,'un')}]]:[])] });
 const tale=()=>({ say:'Would you rather solve it, or simply read it?', a:[
  ['Solve it','A detective! I suspected as much.','r2',{books:['B0HJP23HK1','B0HJNRRRJX','B0HLXW4ZT4']}],
  ['Read it','Ten suspects, ten sauces. Do not read it hungry.','r1',{books:['B0HLXW4ZT4','B0HJNRRRJX','B0HJP23HK1']}],
