@@ -215,3 +215,6 @@ body.book .madi .say{display:none}
 
 /* 8 dec 2026 (SEO): ghidurile din blog care recomanda cartea */
 .about .guides a{color:#0F6259;text-decoration:underline;text-underline-offset:3px}.about .guides a:hover{text-decoration-thickness:2px}
+/* 26 dec 2026: aceeasi meserie, alt an */
+.altan{margin:22px 0 0;font-size:16px;line-height:1.55;color:var(--ink-2);max-width:60ch}
+.altan a{color:#0F6259;text-decoration:underline;text-underline-offset:3px}

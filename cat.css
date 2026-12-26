@@ -260,3 +260,86 @@ h1 em{font-style:italic;font-weight:300}
 
 /* 29 nov (audit): la tiparire raftul de carti sta pe 5 coloane (nu 2), fara dl Madi, butonul Top si filtrele: pagini mai putine */
 @media print{.madi,.up,.books .tabs,.books .subnav{display:none!important}.books .grid{grid-template-columns:repeat(5,1fr)!important;gap:18px 12px!important;margin-top:14px!important}.books .grid .bk{break-inside:avoid}}
+
+/* ---------- 26 dec 2026: Planners pe ani. Raftul anilor + firul timpului + o singura camera deschisa (ani.js) ---------- */
+.byyear .sec{display:none;border-top:0;margin-top:56px;padding-top:0}
+.byyear[data-y="2027"] .sec[data-g="2027"],.byyear[data-y="2028"] .sec[data-g="2028"],.byyear[data-y="2029"] .sec[data-g="2029"],.byyear[data-y="2030"] .sec[data-g="2030"],.byyear[data-y=undated] .sec[data-g=undated]{display:block}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0 28px;max-width:1240px;margin:46px auto 0}
+.yr{--lift:0px;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto;column-gap:26px;align-items:end;padding:22px 0 20px;color:rgba(236,241,240,.78);border-bottom:1px solid rgba(127,227,218,.34)}
+.yr .fan{grid-row:1/4;position:relative;width:176px;height:172px;margin-bottom:-20px;transition:transform .55s var(--ease-out)}
+.yr .fan>*{position:absolute;bottom:0;left:50%;width:98px;aspect-ratio:2/3;margin-left:-49px;transform-origin:50% 100%;transition:transform .55s var(--ease-out),filter .4s}
+.yr .fan img{width:100%;height:100%;object-fit:cover;border-radius:2px 4px 4px 2px;box-shadow:0 14px 24px rgba(0,0,0,.42)}
+.yr .fan>:nth-child(1){transform:translateX(-24px) rotate(-7deg)}
+.yr .fan>:nth-child(2){transform:translateX(24px) rotate(7deg)}
+.yr .fan>:nth-child(3){transform:none;z-index:1}
+.yr:not([aria-current]) .fan>*{filter:brightness(.74) saturate(.82)}
+.yr>b{grid-row:2;font:300 clamp(30px,3.1vw,46px)/1 'Newsreader',Georgia,serif;letter-spacing:-.025em;color:inherit;transition:color .3s}
+.yr .n{grid-row:3;font-size:15px;margin-top:8px;color:rgba(236,241,240,.7)}
+.yr:hover,.yr[aria-current]{color:#fff}
+.yr:hover .fan>*{filter:none}
+.yr:hover .fan>:nth-child(1),.yr[aria-current] .fan>:nth-child(1){transform:translateX(-38px) rotate(-11deg)}
+.yr:hover .fan>:nth-child(2),.yr[aria-current] .fan>:nth-child(2){transform:translateX(38px) rotate(11deg)}
+.yr[aria-current] .fan{transform:translateY(-10px)}
+.yr:focus-visible{outline:2px solid var(--glow);outline-offset:6px;border-radius:6px}
+/* semnul de carte sofran, ca panglicile de sus */
+.yr .fan::after{content:"";position:absolute;z-index:2;left:calc(50% + 16px);bottom:104px;width:19px;height:58px;box-shadow:none;background:linear-gradient(180deg,#F2A33A,#D9871C);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);transform:scaleY(0);transform-origin:50% 0;transition:transform .45s var(--ease-out)}
+.yr[aria-current] .fan::after{transform:none}
+/* cartile inca nescrise: legate in panza, cu anul presat */
+.ln-b,.yr .fan i.ln,.blank i{border-radius:2px 4px 4px 2px;background:linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.05) 7%,rgba(255,255,255,.07) 9%,rgba(255,255,255,0) 14%),linear-gradient(160deg,#3F6B69,#29494A 70%);box-shadow:0 14px 24px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-style:normal}
+.yr .fan i.ln b,.blank i b{font:300 24px/1 'Newsreader',Georgia,serif;letter-spacing:.02em;color:rgba(226,238,236,.62);text-shadow:0 -1px 0 rgba(0,0,0,.35)}
+.yr .fan i.ln:not(:last-child) b{opacity:0}
+
+.thread{position:relative;max-width:1240px;margin:10px auto 0;height:96px}
+.thread[hidden]{display:none}
+.thread .ln,.thread .lit{position:absolute;top:30px;height:1px;left:0;right:0;background:rgba(236,241,240,.2)}
+.thread .lit{right:auto;top:29px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--glow),var(--teal));box-shadow:0 0 16px rgba(127,227,218,.42);transition:left .7s var(--ease),width .7s var(--ease)}
+.thread .now{position:absolute;top:23px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--saffron);box-shadow:0 0 0 4px rgba(242,163,58,.24),0 0 20px rgba(242,163,58,.5)}
+.thread .y{position:absolute;top:46px;font-size:14px;color:rgba(236,241,240,.66);font-variant-numeric:tabular-nums}
+.thread .y::before{content:"";position:absolute;left:0;top:-20px;width:1px;height:9px;background:rgba(236,241,240,.42)}
+.thread p{position:absolute;right:0;top:44px;margin:0;font:400 17px/1.35 'Newsreader',Georgia,serif;color:rgba(255,255,255,.9);text-align:right}
+
+.bkw{display:flex;flex-direction:column}
+.also{margin:9px 0 0;font-size:14px;line-height:1.5;color:rgba(236,241,240,.7)}
+.also a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,227,218,.6);text-underline-offset:3px}
+.also a:hover{color:#fff}
+.subh{display:flex;align-items:flex-end;justify-content:space-between;gap:2px 20px;flex-wrap:wrap}
+.subh p{margin:6px 0 0;font-size:15px;color:rgba(236,241,240,.7)}
+.subh .turn a+a{margin-left:14px}
+.madi{transition:opacity .35s}.madi-acasa .madi{opacity:0;pointer-events:none;visibility:hidden}
+.turn a{color:var(--glow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:6px 0}
+.turn a:hover{color:#fff}
+.subnav a[aria-current]{color:#fff;box-shadow:inset 0 0 0 1px rgba(242,163,58,.75)}
+
+/* un an fara carti inca: raftul sters de praf, cu lampa aprinsa */
+.bare{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:44px;align-items:end;margin-top:6px;min-height:300px;
+  background:radial-gradient(27% 76% at 27% 78%,rgba(242,163,58,.30),rgba(242,163,58,.09) 52%,transparent 100%);border-bottom:1px solid rgba(242,180,96,.5);box-shadow:0 26px 40px -34px rgba(242,163,58,.6)}
+.bare>a{display:block;width:190px;margin:0 0 -4px 6vw;border-radius:12px}.bare>a:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+.bare img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))}
+.bare .say{align-self:center;max-width:46ch;padding:24px 0}
+.bare .q{margin:0;font:300 clamp(25px,2.5vw,36px)/1.18 'Newsreader',Georgia,serif;letter-spacing:-.018em;color:#fff;text-wrap:balance}
+.bare .say p+p{margin:14px 0 0;font-size:16.5px;line-height:1.6;color:rgba(236,241,240,.82)}
+.bare .say a{color:var(--glow);text-decoration:underline;text-underline-offset:4px}
+.bare .blank{display:none}
+@media (min-width:1180px){.bare{grid-template-columns:auto 1fr auto}.bare .blank{display:flex;gap:5px;align-items:flex-end;padding-right:12px}
+  .bare .blank i{width:38px;height:196px;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.1) 32%,rgba(0,0,0,.26)),#345B5A}.bare .blank i:nth-child(2){height:210px}.bare .blank i:nth-child(4){height:184px}
+  .bare .blank i:last-child{transform:rotate(7deg);transform-origin:0 100%;margin-left:3px}.bare .blank i b{font-size:17px;writing-mode:vertical-rl;color:rgba(236,241,240,.5);text-shadow:none}}
+.settle .sec .grid,.settle .bare{animation:settle .6s var(--ease-out)}
+@keyframes settle{from{opacity:0;transform:translateY(-10px)}}
+
+@media (max-width:1180px){.yr{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:0}.yr .fan{grid-row:1;margin-bottom:18px}.yr>b{grid-row:2}}
+@media (max-width:900px){
+  .years{gap:0 10px;margin-top:32px}
+  .yr{padding:16px 0 14px}.yr .fan{width:100%;height:112px}.yr .fan>*{width:60px;margin-left:-30px}
+  .yr .fan>:nth-child(1){transform:translateX(-12px) rotate(-7deg)}.yr .fan>:nth-child(2){transform:translateX(12px) rotate(7deg)}
+  .yr:hover .fan>:nth-child(1),.yr[aria-current] .fan>:nth-child(1){transform:translateX(-20px) rotate(-11deg)}
+  .yr:hover .fan>:nth-child(2),.yr[aria-current] .fan>:nth-child(2){transform:translateX(20px) rotate(11deg)}
+  .yr>b{font-size:clamp(23px,6.6vw,34px)}.yr .n{font-size:13.5px;line-height:1.3;margin-top:6px}
+  .yr .fan::after{width:13px;height:38px;bottom:62px;left:calc(50% + 9px)}.yr .fan i.ln b{font-size:17px}
+  .thread{height:112px}.thread p{left:0;right:0;top:76px;text-align:left;font-size:16.5px}
+  .byyear .sec{margin-top:44px}
+  .bare{grid-template-columns:1fr;justify-items:start;padding-top:8px}.bare .say{grid-row:1;padding:8px 0 20px}.bare>a{width:132px;margin:0 0 -4px 8px}
+  .also a,.turn a{display:inline-block;padding:5px 0}
+}
+@media print{.years,.thread,.turn,.also{display:none!important}.byyear .sec{display:block!important}}
+
+.byyear .sec:focus,.byyear .sub:focus{outline:none}
